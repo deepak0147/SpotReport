@@ -34,3 +34,12 @@ textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px
 .ack{color:var(--acc);font-weight:600}
 .chips{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
 .chips button{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:1rem}
+.check{display:flex;gap:8px;align-items:center;margin:0 0 12px;color:var(--ink)}
+.rec{color:var(--red);font-weight:600;margin:10px 0 0}
+.step{color:var(--mute);font-size:.85rem;margin:4px 0 0}
+.facts{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.facts dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.facts dt{color:var(--mute);font-size:.85rem}
+.facts dd{margin:0;font-weight:600}
+#player{width:100%;margin-top:4px}
+#audioDl{display:inline-block;margin-top:6px;color:var(--acc)}

@@ -30,15 +30,22 @@
       </select>
     </label>
   </section>
+  <label class="check"><input id="save" type="checkbox" checked> Save audio recording (this device + SpotReport storage)</label>
   <label id="nameBox" hidden>Your name (for the e-FIR)
     <input id="name" type="text" autocomplete="name">
   </label>
   <section class="stage">
     <button id="mic" class="mic" type="button" aria-label="Tap and speak">Tap and speak</button>
+    <p id="rec" class="rec" hidden>● Recording</p>
     <p id="live" class="live" aria-live="polite"></p>
+    <p id="step" class="step"></p>
     <p id="hint" class="hint"></p>
     <button id="badge" class="badge" type="button" hidden></button>
     <div id="chips" class="chips"></div>
+  </section>
+  <section id="facts" class="facts" hidden>
+    <h2>What I understood</h2>
+    <dl id="factList"></dl>
   </section>
   <section id="log" class="log" aria-live="polite"></section>
   <form id="typed" class="typed">
@@ -55,6 +62,10 @@
       <button id="adv" type="button">Share brief with advocate (demo)</button>
     </div>
     <p id="ack" class="ack"></p>
+    <h2>Audio recording</h2>
+    <audio id="player" controls hidden></audio>
+    <a id="audioDl" hidden>Download audio</a>
+    <p id="audioStatus" class="hint"></p>
   </section>
 </main>
 <script src="app.js"></script>

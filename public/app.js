@@ -18,6 +18,7 @@ const T = {
     sos: "Please call 112 now. I have paused the report.",
     tap: "Please tap one of the buttons below.",
     yes: "Yes", no: "No", acc: "Accident", thf: "Theft",
+    heard: "Here is what I understood:", fled: "the other person left the scene",
     q: {
       acc: {
         loc: "Where did this happen? Say a road name or landmark.",
@@ -50,6 +51,7 @@ const T = {
     sos: "कृपया अभी 112 पर कॉल कीजिए। मैंने रिपोर्ट रोक दी है।",
     tap: "कृपया नीचे दिए बटन में से एक दबाइए।",
     yes: "हाँ", no: "नहीं", acc: "दुर्घटना", thf: "चोरी",
+    heard: "मैंने यह समझा:", fled: "दूसरा व्यक्ति भाग गया",
     q: {
       acc: {
         loc: "यह कहाँ हुआ? सड़क का नाम या कोई निशानी बताइए।",
@@ -82,6 +84,7 @@ const T = {
     sos: "దయచేసి వెంటనే 112కి కాల్ చేయండి. రిపోర్ట్‌ని ఆపాను.",
     tap: "దయచేసి కింద ఉన్న బటన్‌లలో ఒకటి నొక్కండి.",
     yes: "అవును", no: "లేదు", acc: "ప్రమాదం", thf: "దొంగతనం",
+    heard: "నేను అర్థం చేసుకున్నది:", fled: "అవతలి వ్యక్తి అక్కడి నుంచి వెళ్ళిపోయారు",
     q: {
       acc: {
         loc: "ఇది ఎక్కడ జరిగింది? రోడ్డు పేరు లేదా దగ్గరలోని గుర్తు చెప్పండి.",
@@ -114,6 +117,7 @@ const T = {
     sos: "உடனே 112-ஐ அழையுங்கள். அறிக்கையை நிறுத்தி வைத்துள்ளேன்.",
     tap: "கீழே உள்ள பொத்தான்களில் ஒன்றை அழுத்துங்கள்.",
     yes: "ஆம்", no: "இல்லை", acc: "விபத்து", thf: "திருட்டு",
+    heard: "நான் புரிந்துகொண்டது:", fled: "மற்றவர் அங்கிருந்து போய்விட்டார்",
     q: {
       acc: {
         loc: "இது எங்கே நடந்தது? சாலைப் பெயர் அல்லது அருகிலுள்ள அடையாளம் சொல்லுங்கள்.",
@@ -149,9 +153,69 @@ const trq = (kind, k) => {
   return (L && L.q && L.q[kind][k]) || T.en.q[kind][k];
 };
 
+// ---- Audio recording: on by default, saved on this device and uploaded to SpotReport storage ----
+async function startRec() {
+  if (!$("#save").checked || !navigator.mediaDevices || !window.MediaRecorder) return;
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mr = new MediaRecorder(st);
+    S.chunks = [];
+    mr.ondataavailable = e => { if (e.data.size) S.chunks.push(e.data); };
+    mr.start(1000);
+    S.mr = mr; S.stream = st;
+    $("#rec").hidden = false;
+  } catch (e) { hint("Audio recording is off: microphone not allowed."); }
+}
+
+function stopRec() {
+  return new Promise(res => {
+    const mr = S.mr;
+    if (!mr || mr.state === "inactive") return res(null);
+    mr.onstop = () => {
+      S.stream.getTracks().forEach(t => t.stop());
+      $("#rec").hidden = true;
+      res(new Blob(S.chunks, { type: mr.mimeType || "audio/webm" }));
+    };
+    mr.stop();
+  });
+}
+
+function idbSave(id, rec) {
+  return new Promise((res, rej) => {
+    const o = indexedDB.open("spotreport", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("audio");
+    o.onsuccess = () => {
+      const tx = o.result.transaction("audio", "readwrite");
+      tx.objectStore("audio").put(rec, id);
+      tx.oncomplete = res; tx.onerror = rej;
+    };
+    o.onerror = rej;
+  });
+}
+
+async function saveAudio(blob) {
+  if (!blob || !blob.size) return;
+  const id = S.id, out = [];
+  const url = URL.createObjectURL(blob);
+  $("#player").src = url; $("#player").hidden = false;
+  $("#audioDl").href = url; $("#audioDl").download = id + ".webm"; $("#audioDl").hidden = false;
+  try { await idbSave(id, { blob, created: Date.now(), mode: $("#mode").value, lang: lang() }); out.push("Saved on this device (" + Math.round(blob.size / 1024) + " KB)."); }
+  catch (e) { out.push("Could not save on this device."); }
+  if ($("#mode").value === "anon") {
+    out.push("Anonymous mode: audio not uploaded, because a voice can identify you.");
+  } else {
+    try {
+      const r = await fetch("/api/audio?id=" + encodeURIComponent(id), { method: "POST", body: blob, headers: { "Content-Type": blob.type } });
+      const j = await r.json();
+      out.push(j.ok ? "Uploaded to SpotReport storage as " + j.file + "." : "Upload failed.");
+    } catch (e) { out.push("Storage server not reachable, so the audio is kept on this device only."); }
+  }
+  $("#audioStatus").textContent = out.join(" ");
+}
+
 function reset() {
   S = { stage: "idle", kind: null, emo: "Calm", nar: "", ans: {}, qs: [], qi: 0,
-        pend: null, fails: 0, loc: null, secs: 0, vtry: 0 };
+        pend: null, fails: 0, loc: null, secs: 0, vtry: 0, id: "SR-" + Date.now() };
 }
 
 function add(role, text) {
@@ -184,25 +248,35 @@ function listen() {
   const r = new SR();
   r.lang = LANG[lang()];
   r.interimResults = true;
-  let got = "", t0 = Date.now(), err = "";
+  r.continuous = true; // keep listening through short pauses
+  let fin = "", inter = "", t0 = Date.now(), err = "", quiet;
+  // Stop only after the user has been quiet for a while (longer for the free story)
+  const pause = S.stage === "open" ? 3000 : 2200;
+  const arm = ms => { clearTimeout(quiet); quiet = setTimeout(() => { try { r.stop(); } catch (e) {} }, ms); };
   S.rec = r;
   $("#mic").classList.add("on");
+  $("#live").textContent = "Listening…";
   r.onresult = e => {
-    got = [...e.results].map(x => x[0].transcript).join(" ");
-    $("#live").textContent = got;
+    fin = ""; inter = "";
+    for (const x of e.results) { if (x.isFinal) fin += x[0].transcript + " "; else inter += x[0].transcript; }
+    $("#live").textContent = (fin + inter).trim();
     S.secs = (Date.now() - t0) / 1000;
+    arm(pause);
   };
   r.onerror = e => { err = e.error; };
   r.onend = () => {
+    clearTimeout(quiet);
     $("#mic").classList.remove("on");
     $("#live").textContent = "";
-    if (got.trim()) { S.fails = 0; handle(got.trim()); return; }
+    const got = (fin + inter).trim();
+    if (got) { S.fails = 0; handle(got); return; }
     if (err === "not-allowed") { hint("Microphone blocked. Allow it in the browser, or type below."); return; }
     if (S.stage === "idle" || S.stage === "done" || S.stage === "sos") return;
     S.fails++;
-    if (S.fails >= 2) { hint("Trouble hearing you? Type your answer below."); $("#txt").focus(); }
+    if (S.fails >= 2) { hint("Trouble hearing you? Tap a button or type your answer below."); }
     say(S.fails % 2 ? tr("retry") : tr("still"), S.fails < 3 ? listen : null);
   };
+  arm(10000); // nothing said for 10 s: end this turn
   r.start();
 }
 
@@ -226,6 +300,53 @@ function plate(t) {
   const c = t.toUpperCase().replace(/[^A-Z0-9]/g, "");
   const m = c.match(/[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{4}/);
   return m ? m[0] : null;
+}
+
+const ITEMS = /\b(phone|mobile|chain|wallet|purse|bag|laptop|bike|scooter|cash|money|gold|watch|ring)\b|फ़ोन|फोन|मोबाइल|चेन|पर्स|बटुआ|बैग|ఫోన్|మొబైల్|చైన్|పర్సు|బ్యాగ్|బంగారు|போன்|மொபைல்|செயின்|பர்ஸ்|பை|நகை/gi;
+const FLED = /ran away|run away|fled|drove off|drove away|hit and run|escaped|भाग गया|भाग गए|भागा|పారిపో|వెళ్ళిపో|వెళ్లిపో|ஓடி|தப்பி/i;
+const PLACE = /\b(?:near|at|on|opposite|beside|in front of|behind)\s+([A-Za-z0-9 ]{3,40}?)(?=[,.!?]|\s+(?:and|but|when|then|because|so)\b|$)|(\S+(?:\s\S+)?)\s+(?:के पास|के सामने|దగ్గర|ముందు|அருகில்|பக்கத்தில்)/i;
+
+// Pull facts out of what the user already said, so we don't ask again
+function extract(text) {
+  const f = {};
+  const up = text.toUpperCase().replace(/[^A-Z0-9 ]/g, " ");
+  const plates = (up.replace(/\s+/g, "").match(/[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{4}/g) || []);
+  if (plates.length) {
+    // "my" in the few words just before the plate means it is the user's own vehicle
+    const at = text.search(/[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}/i);
+    const mine = at > 0 && /\b(my|mine)\b|मेरी|मेरा|నా|என்/i.test(text.slice(Math.max(0, at - 18), at));
+    if (plates.length > 1) { f.own = plates[0]; f.other = plates[1]; }
+    else f[mine ? "own" : "other"] = plates[0];
+  }
+  const pl = text.match(PLACE);
+  if (pl) f.loc = (pl[1] || pl[2]).trim();
+  const items = [...new Set((text.match(ITEMS) || []).map(x => x.toLowerCase()))];
+  if (items.length && THEFT.test(text)) f.item = items.join(", ");
+  if (FLED.test(text)) { f.stay = "No, left the scene (from the account)"; }
+  return f;
+}
+
+const LABEL = { kind: "Type", loc: "Location", own: "Your vehicle", other: "Other vehicle",
+  stay: "Other driver stayed", wit: "Witnesses", item: "Taken", person: "Person / vehicle", id: "Identifier" };
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function renderFacts() {
+  const rows = [["State (estimated)", S.emo]];
+  if (S.kind) rows.push([LABEL.kind, S.kind === "acc" ? "Road accident" : "Theft"]);
+  if (S.loc) rows.push(["GPS", S.loc.lat.toFixed(4) + ", " + S.loc.lon.toFixed(4)]);
+  for (const k in S.ans) if (S.ans[k]) rows.push([LABEL[k] || k, S.ans[k]]);
+  $("#factList").innerHTML = rows.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("");
+  $("#facts").hidden = false;
+}
+
+// Short spoken echo, so the user knows they were heard
+function heard() {
+  const a = S.ans, bits = [];
+  if (S.kind) bits.push(tr(S.kind));
+  if (a.loc) bits.push(a.loc);
+  if (a.other) bits.push(a.other.split("").join(" "));
+  if (a.item) bits.push(a.item);
+  if (a.stay) bits.push(tr("fled"));
+  return bits.length ? tr("heard") + " " + bits.join(", ") + "." : "";
 }
 
 function detectKind(t) {
@@ -265,11 +386,12 @@ function sos() {
   window.speechSynthesis && speechSynthesis.cancel();
   if (S.rec) { S.rec.onend = null; try { S.rec.abort(); } catch (e) {} }
   hint(tr("sos") || T.en.sos);
+  stopRec().then(saveAudio); // keep the evidence even in an emergency
   add("bot", tr("sos") + " (Demo: this would open the phone dialler and alert your saved contact with GPS.)");
 }
 
 function startQuestions() {
-  S.qs = Object.keys(T.en.q[S.kind]);
+  S.qs = Object.keys(T.en.q[S.kind]).filter(k => !S.ans[k]); // skip what was already said
   S.qi = 0;
   nextQ();
 }
@@ -278,6 +400,7 @@ function nextQ() {
   if (S.qi >= S.qs.length) { S.stage = "confirm"; say(tr("confirm"), listen); chips([["yes","yes"],["no","no"]]); return; }
   S.stage = "q";
   const key = S.qs[S.qi];
+  $("#step").textContent = "Question " + (S.qi + 1) + " of " + S.qs.length;
   say(trq(S.kind, key), listen);
 }
 
@@ -289,8 +412,10 @@ function handle(text) {
     S.nar = text;
     S.emo = emotion(text, S.secs ? text.split(/\s+/).length / S.secs : 0);
     S.kind = detectKind(text);
+    Object.assign(S.ans, extract(text));
     showBadge();
-    say(tr(S.emo.toLowerCase()), () => { S.stage = "hurt"; say(tr("hurt"), listen); chips([["yes","yes hurt"],["no","no"]]); });
+    renderFacts();
+    say((tr(S.emo.toLowerCase()) + " " + heard()).trim(), () => { S.stage = "hurt"; say(tr("hurt"), listen); chips([["yes","yes hurt"],["no","no"]]); });
   } else if (st === "hurt") {
     if (HURT.test(text) && !NOT_HURT.test(text)) return sos();
     if (S.kind) startQuestions();
@@ -313,11 +438,11 @@ function handle(text) {
       }
       if (!NO.test(text) && S.vtry < 1) { S.vtry++; return say(tr("retry"), listen); }
     }
-    S.ans[key] = text;
+    S.ans[key] = text; renderFacts();
     S.vtry = 0; S.qi++; nextQ();
   } else if (st === "vconf") {
     if (NO.test(text)) { S.stage = "q"; return say(trq(S.kind, S.pend.key), listen); }
-    S.ans[S.pend.key] = S.pend.v;
+    S.ans[S.pend.key] = S.pend.v; renderFacts();
     S.pend = null; S.qi++; nextQ();
   } else if (st === "confirm") {
     finish();
@@ -365,6 +490,9 @@ function build() {
 
 function finish() {
   S.stage = "done";
+  $("#step").textContent = "";
+  renderFacts();
+  stopRec().then(saveAudio);
   $("#rep").value = build();
   $("#out").hidden = false;
   $("#out").scrollIntoView({ behavior: "smooth" });
@@ -381,7 +509,10 @@ function startFlow() {
   $("#out").hidden = true;
   $("#badge").hidden = true;
   hint("");
+  $("#facts").hidden = true;
+  $("#player").hidden = true; $("#audioDl").hidden = true; $("#audioStatus").textContent = "";
   getLocation();
+  startRec();
   say(tr("open"), listen);
 }
 
@@ -415,7 +546,7 @@ $("#dl").addEventListener("click", () => {
 $("#send").addEventListener("click", () => {
   const id = "DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
   const m = $("#mode").value;
-  $("#ack").textContent = m === "priv" ? "Saved on this device only. Nothing was sent."
+  $("#ack").textContent = m === "priv" ? "Report saved on this device. Nothing was sent to the police."
     : m === "anon" ? "Demo: anonymous tip queued, reference " + id + "."
     : "Demo: draft sent to the state e-FIR portal, reference " + id + ". Sign it within 3 days.";
 });

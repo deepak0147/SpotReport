@@ -1,7 +1,12 @@
 services:
   web:
-    image: nginx:alpine
+    image: node:22-alpine
+    working_dir: /app
+    command: node server.js
     ports:
-      - "3000:80"
+      - "3000:3000"
+    environment:
+      - STORAGE_DIR=/data
     volumes:
-      - ./public:/usr/share/nginx/html:ro
+      - ./:/app:ro
+      - ./data:/data

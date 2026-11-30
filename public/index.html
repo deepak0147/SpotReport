@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpotReport · Speak. We write the report.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>SpotReport</h1>
+    <button id="sos" class="sos" type="button">Call 112</button>
+  </header>
+  <p class="lead">Tap the button and tell us what happened, in your language.</p>
+  <section class="opts">
+    <label>Language
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+    </label>
+    <label>Report as
+      <select id="mode">
+        <option value="priv">Private record</option>
+        <option value="anon">Anonymous tip</option>
+        <option value="full">Full e-FIR draft</option>
+      </select>
+    </label>
+  </section>
+  <label id="nameBox" hidden>Your name (for the e-FIR)
+    <input id="name" type="text" autocomplete="name">
+  </label>
+  <section class="stage">
+    <button id="mic" class="mic" type="button" aria-label="Tap and speak">Tap and speak</button>
+    <p id="live" class="live" aria-live="polite"></p>
+    <p id="hint" class="hint"></p>
+    <button id="badge" class="badge" type="button" hidden></button>
+  </section>
+  <section id="log" class="log" aria-live="polite"></section>
+  <form id="typed" class="typed">
+    <input id="txt" type="text" placeholder="Or type here" aria-label="Type your answer">
+    <button type="submit">Send</button>
+  </form>
+  <section id="out" class="out" hidden>
+    <h2>Your draft report</h2>
+    <textarea id="rep" rows="16" aria-label="Draft report, editable"></textarea>
+    <div class="actions">
+      <button id="copy" type="button">Copy</button>
+      <button id="dl" type="button">Download</button>
+      <button id="send" type="button">Send (demo)</button>
+      <button id="adv" type="button">Share brief with advocate (demo)</button>
+    </div>
+    <p id="ack" class="ack"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

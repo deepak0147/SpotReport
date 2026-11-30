@@ -32,3 +32,5 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:.9rem/1.5 ui-monospace,Menlo,monospace}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ack{color:var(--acc);font-weight:600}
+.chips{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.chips button{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:1rem}

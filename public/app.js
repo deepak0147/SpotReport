@@ -16,6 +16,8 @@ const T = {
     confirm: "I have everything. Say yes and I’ll prepare your draft.",
     done: "Your draft is ready below. Please check it before sending.",
     sos: "Please call 112 now. I have paused the report.",
+    tap: "Please tap one of the buttons below.",
+    yes: "Yes", no: "No", acc: "Accident", thf: "Theft",
     q: {
       acc: {
         loc: "Where did this happen? Say a road name or landmark.",
@@ -42,6 +44,12 @@ const T = {
     kind: "यह दुर्घटना थी या चोरी?",
     retry: "साफ़ सुनाई नहीं दिया। कृपया दोबारा बोलिए।",
     still: "मैं यहीं हूँ। आराम से बोलिए।",
+    sure: v => "मैंने सुना " + v + "। क्या यह सही है?",
+    confirm: "सारी जानकारी मिल गई। ‘हाँ’ बोलिए, मैं आपका ड्राफ्ट बना दूँगा।",
+    done: "आपका ड्राफ्ट नीचे तैयार है। भेजने से पहले एक बार जाँच लीजिए।",
+    sos: "कृपया अभी 112 पर कॉल कीजिए। मैंने रिपोर्ट रोक दी है।",
+    tap: "कृपया नीचे दिए बटन में से एक दबाइए।",
+    yes: "हाँ", no: "नहीं", acc: "दुर्घटना", thf: "चोरी",
     q: {
       acc: {
         loc: "यह कहाँ हुआ? सड़क का नाम या कोई निशानी बताइए।",
@@ -66,7 +74,30 @@ const T = {
     calm: "సరే, అర్థమైంది. కొన్ని ప్రశ్నలు అడుగుతాను.",
     hurt: "మీకు లేదా ఇంకెవరికైనా గాయాలయ్యాయా?",
     retry: "స్పష్టంగా వినపడలేదు. దయచేసి మళ్లీ చెప్పండి.",
-    still: "నేను ఇక్కడే ఉన్నాను. నిదానంగా చెప్పండి."
+    still: "నేను ఇక్కడే ఉన్నాను. నిదానంగా చెప్పండి.",
+    kind: "ఇది ప్రమాదమా లేక దొంగతనమా?",
+    sure: v => "నేను విన్నది " + v + ". ఇది సరైనదేనా?",
+    confirm: "అన్ని వివరాలు వచ్చాయి. ‘అవును’ అంటే మీ డ్రాఫ్ట్ తయారు చేస్తాను.",
+    done: "మీ డ్రాఫ్ట్ కింద సిద్ధంగా ఉంది. పంపే ముందు ఒకసారి చూడండి.",
+    sos: "దయచేసి వెంటనే 112కి కాల్ చేయండి. రిపోర్ట్‌ని ఆపాను.",
+    tap: "దయచేసి కింద ఉన్న బటన్‌లలో ఒకటి నొక్కండి.",
+    yes: "అవును", no: "లేదు", acc: "ప్రమాదం", thf: "దొంగతనం",
+    q: {
+      acc: {
+        loc: "ఇది ఎక్కడ జరిగింది? రోడ్డు పేరు లేదా దగ్గరలోని గుర్తు చెప్పండి.",
+        own: "మీ వాహనం నంబర్ ప్లేట్ చెప్పండి.",
+        other: "అవతలి వాహనం నంబర్ కనిపించి ఉంటే చెప్పండి.",
+        wit: "దగ్గరలో సాక్షులు ఉన్నారా? పేర్లు చెప్పండి, లేకపోతే ‘లేదు’ అనండి.",
+        stay: "అవతలి డ్రైవర్ అక్కడే ఆగారా?"
+      },
+      thf: {
+        item: "ఏమి దొంగిలించారు?",
+        loc: "ఇది ఎక్కడ జరిగింది? రోడ్డు పేరు లేదా దగ్గరలోని గుర్తు చెప్పండి.",
+        person: "ఆ వ్యక్తి లేదా వాహనం ఎలా ఉంది, ఏ వైపు వెళ్లారు?",
+        id: "వాహనం నంబర్ లేదా ఫోన్ IMEI లాంటి గుర్తింపు ఏదైనా ఉందా? లేకపోతే ‘లేదు’ అనండి.",
+        wit: "దగ్గరలో సాక్షులు ఉన్నారా? పేర్లు చెప్పండి, లేకపోతే ‘లేదు’ అనండి."
+      }
+    }
   },
   ta: {
     open: "என்ன நடந்தது என்று சொல்லுங்கள். அவசரம் இல்லை.",
@@ -75,17 +106,40 @@ const T = {
     calm: "சரி, புரிந்தது. சில கேள்விகள் கேட்கிறேன்.",
     hurt: "உங்களுக்கோ வேறு யாருக்கோ காயம் ஏற்பட்டதா?",
     retry: "தெளிவாகக் கேட்கவில்லை. மீண்டும் சொல்லுங்கள்.",
-    still: "நான் இங்கேயே இருக்கிறேன். நிதானமாகச் சொல்லுங்கள்."
+    still: "நான் இங்கேயே இருக்கிறேன். நிதானமாகச் சொல்லுங்கள்.",
+    kind: "இது விபத்தா அல்லது திருட்டா?",
+    sure: v => "நான் கேட்டது " + v + ". இது சரியா?",
+    confirm: "எல்லா விவரங்களும் கிடைத்தன. ‘ஆம்’ என்று சொன்னால் உங்கள் வரைவைத் தயார் செய்கிறேன்.",
+    done: "உங்கள் வரைவு கீழே தயாராக உள்ளது. அனுப்பும் முன் ஒருமுறை சரிபாருங்கள்.",
+    sos: "உடனே 112-ஐ அழையுங்கள். அறிக்கையை நிறுத்தி வைத்துள்ளேன்.",
+    tap: "கீழே உள்ள பொத்தான்களில் ஒன்றை அழுத்துங்கள்.",
+    yes: "ஆம்", no: "இல்லை", acc: "விபத்து", thf: "திருட்டு",
+    q: {
+      acc: {
+        loc: "இது எங்கே நடந்தது? சாலைப் பெயர் அல்லது அருகிலுள்ள அடையாளம் சொல்லுங்கள்.",
+        own: "உங்கள் வாகன எண்ணைச் சொல்லுங்கள்.",
+        other: "மற்ற வாகனத்தின் எண்ணைப் பார்த்திருந்தால் சொல்லுங்கள்.",
+        wit: "அருகில் சாட்சிகள் இருக்கிறார்களா? பெயர்களைச் சொல்லுங்கள், இல்லையென்றால் ‘இல்லை’ என்று சொல்லுங்கள்.",
+        stay: "மற்ற ஓட்டுநர் அங்கேயே நின்றாரா?"
+      },
+      thf: {
+        item: "என்ன திருடப்பட்டது?",
+        loc: "இது எங்கே நடந்தது? சாலைப் பெயர் அல்லது அருகிலுள்ள அடையாளம் சொல்லுங்கள்.",
+        person: "அந்த நபர் அல்லது வாகனம் எப்படி இருந்தது, எந்தப் பக்கம் போனார்கள்?",
+        id: "வாகன எண் அல்லது போன் IMEI போன்ற அடையாளம் ஏதாவது உள்ளதா? இல்லையென்றால் ‘இல்லை’ என்று சொல்லுங்கள்.",
+        wit: "அருகில் சாட்சிகள் இருக்கிறார்களா? பெயர்களைச் சொல்லுங்கள், இல்லையென்றால் ‘இல்லை’ என்று சொல்லுங்கள்."
+      }
+    }
   }
 };
 
-const FEAR = /help|bleed|blood|scared|afraid|dying|please|panic|मदद|बचाओ|खून|डर|భయ|సహాయం|రక్త|பயம்|உதவி/gi;
-const THEFT = /stole|steal|snatch|theft|robb|chain|pickpocket|चोरी|छीन|लूट|దొంగ|கொள்ளை|திருட/i;
+const FEAR = /help|bleed|blood|scared|afraid|dying|please|panic|मदद|बचाओ|खून|डर|भाग|భయ|సహాయం|సాయం|రక్త|కాపాడ|పారిపో|వెళ్ళిపో|பயம்|உதவி|ரத்த|காப்பாத்து|ஓடி/gi;
+const THEFT = /stole|steal|snatch|theft|robb|chain|pickpocket|चोरी|छीन|लूट|चुरा|దొంగ|దోచ|లాక్కె|లాక్కు|ఎత్తుకెళ్ళ|చోరీ|స్నాచ్|కొల్లగొట్ట|கொள்ளை|திருட|பறி|தெஃப்ட்/i;
 const HURT = /\b(yes|yeah|yep|hurt|injur\w*|bleed\w*|blood|pain|broken)\b|हाँ|हां|घायल|चोट लगी|खून|అవును|గాయ|ஆம்|காயம்/i;
-const NOT_HURT = /\b(no|not|nobody|none|fine|okay|ok|safe)\b|नहीं|नही|ठीक|కాదు|లేదు|இல்லை/i;
-const ACCIDENT = /accident|\bhit\b|touched|bump|dent|scratch|knock|skid|collid|collision|crash|wrong side|टक्कर|दुर्घटना|ప్రమాదం|விபத்து|மோத/i;
-const YES = /\b(yes|yeah|yep|correct|right|sure|ok|okay)\b|हाँ|हां|सही|అవును|ஆம்|சரி/i;
-const NO = /\b(no|nope|wrong|not|none|nothing|didn't)\b|नहीं|नही|కాదు|இல்லை/i;
+const NOT_HURT = /\b(no|not|nobody|none|fine|okay|ok|safe)\b|नहीं|नही|ठीक|కాదు|లేదు|లేవు|బాగున్నా|இல்லை|பரவாயில்ல/i;
+const ACCIDENT = /accident|\bhit\b|touched|bump|dent|scratch|knock|skid|collid|collision|crash|wrong side|टक्कर|दुर्घटना|एक्सीडेंट|ठोक|ప్రమాద|ఆక్సిడెంట్|యాక్సిడెంట్|గుద్ద|గుద్ది|ఢీ|కొట్ట|விபத்து|மோத|இடி|ஆக்சிடென்ட்|ஆக்ஸிடென்ட்/i;
+const YES = /\b(yes|yeah|yep|correct|right|sure|ok|okay)\b|हाँ|हां|सही|అవును|ఔను|సరే|సరైన|ஆம்|ஆமா|சரி/i;
+const NO = /\b(no|nope|wrong|not|none|nothing|didn't)\b|नहीं|नही|कोई नहीं|కాదు|లేదు|లేరు|వద్దు|இல்லை|வேண்டாம்|யாரும்/i;
 
 let S;
 const lang = () => $("#lang").value;
@@ -189,12 +243,29 @@ function getLocation() {
   );
 }
 
+// Tap buttons so a shaken user is never stuck in a voice loop
+function chips(opts) {
+  const c = $("#chips");
+  c.innerHTML = "";
+  opts.forEach(([label, val]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = tr(label);
+    b.onclick = () => {
+      if (S.rec) { S.rec.onend = null; try { S.rec.abort(); } catch (e) {} }
+      $("#mic").classList.remove("on");
+      handle(val);
+    };
+    c.appendChild(b);
+  });
+}
+
 function sos() {
   S.stage = "sos";
   window.speechSynthesis && speechSynthesis.cancel();
   if (S.rec) { S.rec.onend = null; try { S.rec.abort(); } catch (e) {} }
   hint(tr("sos") || T.en.sos);
-  add("bot", T.en.sos + " (Demo: this would open the phone dialler and alert your saved contact with GPS.)");
+  add("bot", tr("sos") + " (Demo: this would open the phone dialler and alert your saved contact with GPS.)");
 }
 
 function startQuestions() {
@@ -204,13 +275,14 @@ function startQuestions() {
 }
 
 function nextQ() {
-  if (S.qi >= S.qs.length) { S.stage = "confirm"; say(T.en.confirm, listen); return; }
+  if (S.qi >= S.qs.length) { S.stage = "confirm"; say(tr("confirm"), listen); chips([["yes","yes"],["no","no"]]); return; }
   S.stage = "q";
   const key = S.qs[S.qi];
   say(trq(S.kind, key), listen);
 }
 
 function handle(text) {
+  $("#chips").innerHTML = "";
   add("user", text);
   const st = S.stage;
   if (st === "open") {
@@ -218,14 +290,18 @@ function handle(text) {
     S.emo = emotion(text, S.secs ? text.split(/\s+/).length / S.secs : 0);
     S.kind = detectKind(text);
     showBadge();
-    say(tr(S.emo.toLowerCase()), () => { S.stage = "hurt"; say(tr("hurt"), listen); });
+    say(tr(S.emo.toLowerCase()), () => { S.stage = "hurt"; say(tr("hurt"), listen); chips([["yes","yes hurt"],["no","no"]]); });
   } else if (st === "hurt") {
     if (HURT.test(text) && !NOT_HURT.test(text)) return sos();
     if (S.kind) startQuestions();
-    else { S.stage = "kind"; say(tr("kind"), listen); }
+    else { S.stage = "kind"; S.kfail = 0; say(tr("kind"), listen); chips([["acc","accident"],["thf","theft"]]); }
   } else if (st === "kind") {
     S.kind = detectKind(text);
-    if (!S.kind) say(tr("retry"), listen); else startQuestions();
+    if (S.kind) return startQuestions();
+    S.kfail = (S.kfail || 0) + 1;
+    // Guardrail: after 2 misses stop the voice loop and wait for a tap
+    if (S.kfail >= 2) say(tr("tap")); else say(tr("retry"), listen);
+    chips([["acc","accident"],["thf","theft"]]);
   } else if (st === "q") {
     const key = S.qs[S.qi];
     if (key === "own" || key === "other") {
@@ -233,7 +309,7 @@ function handle(text) {
       if (p) {
         S.pend = { key, v: p };
         S.stage = "vconf";
-        return say((T.en.sure)(p.split("").join(" ")), listen);
+        say(tr("sure")(p.split("").join(" ")), listen); return chips([["yes","yes"],["no","no"]]);
       }
       if (!NO.test(text) && S.vtry < 1) { S.vtry++; return say(tr("retry"), listen); }
     }

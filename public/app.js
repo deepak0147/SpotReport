@@ -17,6 +17,7 @@ const T = {
     done: "Your draft is ready below. Please check it before sending.",
     sos: "Please call 112 now. I have paused the report.",
     tap: "Please tap one of the buttons below.",
+    hurtGo: "I’m sorry you’re hurt. If it’s serious, tap Call 112 now. I’ll keep noting the details so nothing is lost.",
     yes: "Yes", no: "No", acc: "Accident", thf: "Theft",
     heard: "Here is what I understood:", fled: "the other person left the scene",
     q: {
@@ -24,6 +25,7 @@ const T = {
         loc: "Where did this happen? Say a road name or landmark.",
         own: "Please say your vehicle number plate.",
         other: "Please say the other vehicle’s number plate, if you saw it.",
+        veh: "What type and colour was the other vehicle? For example, white car or black bike.",
         wit: "Are there witnesses nearby? Say their names, or say none.",
         stay: "Did the other driver stay at the scene?"
       },
@@ -50,6 +52,7 @@ const T = {
     done: "आपका ड्राफ्ट नीचे तैयार है। भेजने से पहले एक बार जाँच लीजिए।",
     sos: "कृपया अभी 112 पर कॉल कीजिए। मैंने रिपोर्ट रोक दी है।",
     tap: "कृपया नीचे दिए बटन में से एक दबाइए।",
+    hurtGo: "मुझे दुख है कि आपको चोट लगी है। अगर गंभीर है, तो अभी 112 दबाइए। मैं जानकारी लिखता रहूँगा ताकि कुछ छूटे नहीं।",
     yes: "हाँ", no: "नहीं", acc: "दुर्घटना", thf: "चोरी",
     heard: "मैंने यह समझा:", fled: "दूसरा व्यक्ति भाग गया",
     q: {
@@ -57,6 +60,7 @@ const T = {
         loc: "यह कहाँ हुआ? सड़क का नाम या कोई निशानी बताइए।",
         own: "अपनी गाड़ी का नंबर बोलिए।",
         other: "दूसरी गाड़ी का नंबर बोलिए, अगर देखा हो।",
+        veh: "दूसरी गाड़ी किस तरह की और किस रंग की थी? जैसे सफ़ेद कार या काली बाइक।",
         wit: "कोई गवाह है? नाम बताइए या ‘नहीं’ बोलिए।",
         stay: "क्या दूसरा चालक रुका?"
       },
@@ -83,6 +87,7 @@ const T = {
     done: "మీ డ్రాఫ్ట్ కింద సిద్ధంగా ఉంది. పంపే ముందు ఒకసారి చూడండి.",
     sos: "దయచేసి వెంటనే 112కి కాల్ చేయండి. రిపోర్ట్‌ని ఆపాను.",
     tap: "దయచేసి కింద ఉన్న బటన్‌లలో ఒకటి నొక్కండి.",
+    hurtGo: "మీకు గాయమైనందుకు బాధగా ఉంది. తీవ్రంగా ఉంటే వెంటనే 112 నొక్కండి. ఏ వివరమూ మిస్ కాకుండా నేను నోట్ చేస్తూనే ఉంటాను.",
     yes: "అవును", no: "లేదు", acc: "ప్రమాదం", thf: "దొంగతనం",
     heard: "నేను అర్థం చేసుకున్నది:", fled: "అవతలి వ్యక్తి అక్కడి నుంచి వెళ్ళిపోయారు",
     q: {
@@ -90,6 +95,7 @@ const T = {
         loc: "ఇది ఎక్కడ జరిగింది? రోడ్డు పేరు లేదా దగ్గరలోని గుర్తు చెప్పండి.",
         own: "మీ వాహనం నంబర్ ప్లేట్ చెప్పండి.",
         other: "అవతలి వాహనం నంబర్ కనిపించి ఉంటే చెప్పండి.",
+        veh: "అవతలి వాహనం ఏ రకం, ఏ రంగు? ఉదాహరణకు తెల్ల కారు లేదా నల్ల బైక్.",
         wit: "దగ్గరలో సాక్షులు ఉన్నారా? పేర్లు చెప్పండి, లేకపోతే ‘లేదు’ అనండి.",
         stay: "అవతలి డ్రైవర్ అక్కడే ఆగారా?"
       },
@@ -116,6 +122,7 @@ const T = {
     done: "உங்கள் வரைவு கீழே தயாராக உள்ளது. அனுப்பும் முன் ஒருமுறை சரிபாருங்கள்.",
     sos: "உடனே 112-ஐ அழையுங்கள். அறிக்கையை நிறுத்தி வைத்துள்ளேன்.",
     tap: "கீழே உள்ள பொத்தான்களில் ஒன்றை அழுத்துங்கள்.",
+    hurtGo: "உங்களுக்குக் காயம் ஏற்பட்டதற்கு வருந்துகிறேன். தீவிரமாக இருந்தால் உடனே 112 அழுத்துங்கள். எந்த விவரமும் தவறாமல் நான் குறித்துக்கொண்டே இருப்பேன்.",
     yes: "ஆம்", no: "இல்லை", acc: "விபத்து", thf: "திருட்டு",
     heard: "நான் புரிந்துகொண்டது:", fled: "மற்றவர் அங்கிருந்து போய்விட்டார்",
     q: {
@@ -123,6 +130,7 @@ const T = {
         loc: "இது எங்கே நடந்தது? சாலைப் பெயர் அல்லது அருகிலுள்ள அடையாளம் சொல்லுங்கள்.",
         own: "உங்கள் வாகன எண்ணைச் சொல்லுங்கள்.",
         other: "மற்ற வாகனத்தின் எண்ணைப் பார்த்திருந்தால் சொல்லுங்கள்.",
+        veh: "மற்ற வாகனம் என்ன வகை, என்ன நிறம்? உதாரணமாக வெள்ளை கார் அல்லது கருப்பு பைக்.",
         wit: "அருகில் சாட்சிகள் இருக்கிறார்களா? பெயர்களைச் சொல்லுங்கள், இல்லையென்றால் ‘இல்லை’ என்று சொல்லுங்கள்.",
         stay: "மற்ற ஓட்டுநர் அங்கேயே நின்றாரா?"
       },
@@ -327,7 +335,7 @@ function extract(text) {
 }
 
 const LABEL = { kind: "Type", loc: "Location", own: "Your vehicle", other: "Other vehicle",
-  stay: "Other driver stayed", wit: "Witnesses", item: "Taken", person: "Person / vehicle", id: "Identifier" };
+  stay: "Other driver stayed", veh: "Other vehicle type", hurt: "Injuries", wit: "Witnesses", item: "Taken", person: "Person / vehicle", id: "Identifier" };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function renderFacts() {
   const rows = [["State (estimated)", S.emo]];
@@ -417,7 +425,13 @@ function handle(text) {
     renderFacts();
     say((tr(S.emo.toLowerCase()) + " " + heard()).trim(), () => { S.stage = "hurt"; say(tr("hurt"), listen); chips([["yes","yes hurt"],["no","no"]]); });
   } else if (st === "hurt") {
-    if (HURT.test(text) && !NOT_HURT.test(text)) return sos();
+    if (HURT.test(text) && !NOT_HURT.test(text)) {
+      // Injured but able to talk: point to 112, but keep collecting details so nothing is lost
+      S.ans.hurt = text; renderFacts();
+      hint(tr("sos"));
+      $("#sos").classList.add("pulse");
+      return say(tr("hurtGo"), () => { if (S.kind) startQuestions(); else { S.stage = "kind"; S.kfail = 0; say(tr("kind"), listen); chips([["acc","accident"],["thf","theft"]]); } });
+    }
     if (S.kind) startQuestions();
     else { S.stage = "kind"; S.kfail = 0; say(tr("kind"), listen); chips([["acc","accident"],["thf","theft"]]); }
   } else if (st === "kind") {
@@ -465,11 +479,13 @@ function build() {
   L.push("Reporter state (estimated): " + S.emo);
   if (m === "full") L.push("Informant: " + name);
   L.push("Location (GPS): " + where);
+  L.push("Injuries: " + (a.hurt || "none reported"));
   if (a.loc) L.push("Location (as spoken): " + a.loc);
   L.push("", "Account in the user’s own words:", S.nar, "");
   if (S.kind === "acc") {
     L.push("Own vehicle: " + (m === "anon" ? "withheld for anonymity" : a.own || "not given"));
     L.push("Other vehicle: " + (a.other || "not given"));
+    L.push("Other vehicle type: " + (a.veh || "not given"));
     L.push("Witnesses: " + (a.wit || "not given"));
     L.push("Other driver stayed: " + (a.stay || "not given"));
   } else {
